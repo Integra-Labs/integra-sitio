@@ -54,13 +54,14 @@
         <p class="encabeza">Todo lo que hace falta para gestionar el taller:</p>
         <ul>
           <li>Órdenes de trabajo de punta a punta: recepción, diagnóstico, proforma, cobro y cierre</li>
+          <li>Diagnóstico que cierra: un caso por queja, autorización para desarmar, y cobrar el diagnóstico si el cliente no repara</li>
           <li>Inspección digital con decisión ítem por ítem, con foto y video</li>
           <li>Cobro en efectivo, transferencia, SINPE y tarjeta con su datáfono; caja y cuentas por cobrar</li>
           <li>WhatsApp para proformas y avisos al cliente</li>
           <li>ARIA: sugerencia de diagnóstico por código de falla</li>
           <li>Inventario, compras y órdenes de compra</li>
           <li>Clientes y vehículos con historial, e importación de clientes</li>
-          <li>Encuestas de satisfacción, control de calidad y comisiones</li>
+          <li>Encuestas de satisfacción, visto bueno antes de entregar y comisiones</li>
           <li>Usuarios ilimitados</li>
         </ul>
       </article>
@@ -94,7 +95,7 @@
         <tr><th scope="row">ARIA — sugerencia de diagnóstico</th><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
         <tr><th scope="row">Inventario, compras y órdenes de compra</th><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
         <tr><th scope="row">Clientes y vehículos con historial</th><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
-        <tr><th scope="row">Encuestas, control de calidad y comisiones</th><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
+        <tr><th scope="row">Encuestas, visto bueno y comisiones</th><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
         <tr><th scope="row">Usuarios, órdenes y vehículos ilimitados</th><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
         <tr><th scope="row">ARIA con contexto histórico e informes</th><td><span class="no" aria-hidden="true">—</span><span class="vh">No</span></td><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
         <tr><th scope="row">Consola de varias sucursales</th><td><span class="no" aria-hidden="true">—</span><span class="vh">No</span></td><td><span class="si" aria-hidden="true">✓</span><span class="vh">Sí</span></td></tr>
@@ -108,26 +109,37 @@
       <a class="btn btn-2" href="/">Ver qué es Integra Núcleo</a>
       <a class="btn btn-2" href="/api/wa?de=precios">Escribir por WhatsApp</a>
     </div>
-    <p class="nota">
-      En esa sesión configuramos con usted su catálogo de servicios, sus precios y
-      sus usuarios, y traemos lo que ya tenga — cuaderno, Excel o el programa que
-      use hoy: clientes, vehículos e historial entran al arranque, sin que nadie
-      se siente a retipear. El día que empieza a operar no está solo: se corre un
-      carro real de punta a punta con su gente.
-    </p>
-    <p class="nota" style="margin-top:.6rem">
-      Lo que no le vamos a decir es en cuántos días. Depende de qué tan ordenado
-      esté lo que tiene, y prometerle una fecha sin verlo sería mentirle.
-    </p>
+    <section class="seccion" aria-labelledby="cambiarse">
+      <h2 id="cambiarse">Cambiarse es la parte fácil</h2>
+      <p class="entrada">
+        Lo que frena a un taller que ya usa algo no es el precio: es el miedo a
+        quedarse a medias. Así lo resolvemos.
+      </p>
+      <div class="tres">
+        <div>
+          <h3>Sus datos los movemos nosotros</h3>
+          <p>Traiga lo que tenga — cuaderno, Excel o el programa que use hoy. Clientes, vehículos e historial entran al arranque, sin que nadie se siente a retipear. No se cobra aparte.</p>
+        </div>
+        <div>
+          <h3>El alta la hacemos con usted</h3>
+          <p>Su catálogo de servicios, sus precios y su gente quedan configurados en una sesión con nosotros, no leyendo un manual. El día que empieza a operar se corre un carro real de punta a punta con su equipo. La configuración inicial tampoco se cobra aparte.</p>
+        </div>
+        <div>
+          <h3>Si no le sirve, le devolvemos el dinero</h3>
+          <p>Treinta días. Si en el primer mes Integra no le sirve, le devolvemos todo lo que pagó.</p>
+        </div>
+      </div>
+      <p class="nota" style="margin-top:1rem">
+        Lo que no le vamos a decir es en cuántos días queda todo adentro. Depende
+        de qué tan ordenado esté lo que tiene, y prometerle una fecha sin verlo
+        sería mentirle.
+      </p>
+    </section>
 
     <section class="letra-chica" aria-label="Detalles del precio">
       <div>
         <h3>Pago anual: dos meses gratis</h3>
         <p>Pagando el año por adelantado se cobran diez meses: ₡499.000 + IVA por sucursal en Gestión Taller y ₡449.000 + IVA en Corporativo.</p>
-      </div>
-      <div>
-        <h3>Sin costo de arranque</h3>
-        <p>La configuración inicial y la migración de sus datos no se cobran aparte.</p>
       </div>
       <div>
         <h3>Qué cuenta como sucursal</h3>
@@ -144,10 +156,6 @@
       <div>
         <h3>Cuando abre otra sucursal</h3>
         <p>Desde la segunda sucursal pasa a Corporativo y todas se cobran a ₡44.900 + IVA. Sus datos no cambian.</p>
-      </div>
-      <div>
-        <h3>Garantía de 30 días</h3>
-        <p>Si en el primer mes Integra no le sirve, le devolvemos todo lo que pagó.</p>
       </div>
     </section>
   </div>
