@@ -168,7 +168,12 @@
 .letra-chica{margin:2.5rem 0 0;padding-top:1.5rem;border-top:1px solid var(--linea);
   display:grid;gap:1.25rem;grid-template-columns:1fr}
 @media(min-width:44rem){.letra-chica{grid-template-columns:repeat(2,1fr);gap:1.25rem 2.5rem}}
-.letra-chica h3{font-size:1rem;font-weight:600;margin:0 0 .35rem}
+/* 18px como todos los h3 del sitio: el 2026-12-02 el candado de títulos
+   destapó que este bloque se había quedado en 16 px. No se veía porque
+   /precios no tenía otro h3 con que chocar. La letra chica sigue siendo
+   letra chica por su filete, su rejilla de dos columnas y el color apagado
+   del cuerpo — no por dos píxeles de título, que es ruido y no jerarquía. */
+.letra-chica h3{font-size:1.125rem;font-weight:600;margin:0 0 .35rem;letter-spacing:-.012em}
 .letra-chica p{margin:0;color:var(--muted);font-size:1rem}
 
 /* ── Secciones del home ────────────────────────────────────────────────── */
