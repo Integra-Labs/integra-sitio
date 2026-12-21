@@ -158,6 +158,28 @@ for ruta in "${PAGINAS[@]}"; do
     ok "no promete WhatsApp como función"
   fi
 
+  # ── Un solo nombre para la capa de IA ──────────────────────
+  #
+  # Existe porque el 2026-12-20 el sitio resultó ser el ÚNICO lugar donde
+  # vivía el nombre «Integra Intelligence»: cero apariciones en la estrategia
+  # vigente y cero en el producto. El nombre que el dueño decidió el
+  # 2026-10-30 para esa capa es «Diagnóstico Inteligente».
+  #
+  # Nadie lo había notado porque ninguna puerta compara el sitio con las
+  # decisiones de producto: las ocho miden propiedades de la página —peso,
+  # títulos, desborde, accesibilidad— y ninguna si lo que dice sigue siendo
+  # lo que se decidió. Un nombre comercial se cambia una vez y vuelve solo
+  # la próxima vez que alguien copie un bloque viejo.
+  #
+  # Alcance declarado: vigila que el nombre RETIRADO no vuelva. No comprueba
+  # que el nuevo esté —la mayoría de las páginas no habla de esa capa, y
+  # exigirlo las rompe a todas.
+  if grep -q 'Integra Intelligence' /tmp/pagina.html; then
+    fallo "usa el nombre retirado «Integra Intelligence»: la capa de IA se llama «Diagnóstico Inteligente» desde el 2026-10-30"
+  else
+    ok "sin el nombre retirado de la capa de IA"
+  fi
+
   # ── Sin restos del generador ────────────────────────────────────────────
   #
   # Existe porque el 2026-09-10 /funciones salió a producción con la
