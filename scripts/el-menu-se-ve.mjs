@@ -22,7 +22,8 @@ import { chromium } from 'playwright'
 const BASE = process.argv[2] || 'http://localhost:4173'
 const RUTAS = ['/', '/funciones', '/para', '/para/taller-general', '/para/centro-de-servicio',
   '/para/llantera', '/para/vehiculos-electricos', '/recursos', '/plantillas', '/precios',
-  '/aria', '/contacto', '/privacidad', '/terminos']
+  '/aria', '/contacto', '/privacidad', '/terminos', '/plantillas/listas', '/gracias'
+]
 // 1280 es el escritorio donde se rompió; 390 el teléfono; 900 el primer ancho
 // por encima del corte de 56rem, que es donde cambia el modo.
 const ANCHOS = [390, 900, 1280]

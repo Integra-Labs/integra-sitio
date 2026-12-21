@@ -30,7 +30,8 @@ const RUTAS = ['/', '/funciones', '/para', '/para/taller-general', '/para/centro
   '/para/vehiculos-electricos', '/recursos', '/recursos/recepcion-sin-reclamos',
   '/recursos/cobrar-la-inspeccion', '/recursos/que-preguntar-antes-de-comprar',
   '/recursos/cuadrar-la-caja', '/plantillas', '/plantillas/orden-de-trabajo',
-  '/plantillas/inspeccion-12-puntos', '/precios', '/aria', '/contacto', '/privacidad', '/terminos']
+  '/plantillas/inspeccion-12-puntos', '/precios', '/aria', '/contacto', '/privacidad', '/terminos', '/plantillas/listas', '/gracias'
+]
 
 // El panel del menú es `position:absolute`: si se sale, `scrollWidth` puede
 // crecer —o no, si un ancestro recorta—. Por eso se miran las dos cosas, y no
