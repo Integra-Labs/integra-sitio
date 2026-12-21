@@ -181,6 +181,45 @@ for ruta in "${PAGINAS[@]}"; do
     ok "no promete WhatsApp como función"
   fi
 
+  # ── Ninguna frase larga ───────────────────────────────────
+  #
+  # Existe porque el dueño lo pidió así el 2026-12-21: «sencilla, fácil de leer y
+  # entender, lenguaje sencillo», «no cargar de texto y pasos innecesarios». Sin
+  # candado, un recorte de redacción dura hasta el siguiente que escriba.
+  #
+  # Mide la frase MÁS LARGA, no el promedio, y acá está el por qué: el promedio de
+  # este sitio ya era de 7 a 10 palabras por frase antes de tocar nada. Un techo
+  # sobre el promedio pasaba siempre y no vigilaba nada. Lo que un lector
+  # tropieza es la frase larga suelta — había 12 de 30 palabras o más sobre 1119
+  # frases, y esas 12 se partieron en dos el 12-21.
+  #
+  # El techo es 29 porque 29 es exactamente la más larga que quedó
+  # (`/para/llantera`). No guarda cupos libres: si baja, se baja el número.
+  #
+  # CÓMO MIDE, y por qué importó tanto. La primera versión de esta medición cortó
+  # solo en `.` `!` `?` y dio cifras falsas: las listas `<li>`, las celdas de la
+  # tabla de precios y el menú no terminan en punto, así que se pegaban en
+  # «frases» de 190 palabras. `/precios` aparecía con 23,5 palabras por frase
+  # cuando en realidad tenía 9,5. Por eso acá cada etiqueta de bloque
+  # (`</li>`, `</p>`, `</td>`, `<br>`…) corta frase, y el corte acepta el cierre
+  # de comillas: «…así.» era una frase sola y se contaba pegada a la siguiente.
+  # También descarta todo lo anterior a `</head>`, para no contar el CSS.
+  #
+  # ALCANCE DECLARADO: el largo de una frase es una SEÑAL de dificultad, no la
+  # dificultad. Una página de frases cortas puede seguir siendo confusa, y este
+  # candado la dejaría pasar. Lo que impide es que vuelva a empeorar.
+  larga=$(tr '\n' ' ' < /tmp/pagina.html \
+    | sed 's/.*<\/head>//' \
+    | sed -E 's#</(p|li|h[1-6]|td|th|div|nav|section|figcaption|dt|dd|caption|button|a|summary)>#\n#g; s#<br */?>#\n#g' \
+    | sed 's/<[^>]*>/ /g; s/&[a-zA-Z#0-9]*;/ /g' \
+    | awk '{ gsub(/[.!?]+["»'"'"')\]]* +/, "\n"); print }' \
+    | awk 'NF>2 && NF>max { max=NF } END { print max+0 }')
+  if [ "$larga" -gt 29 ]; then
+    fallo "tiene una frase de $larga palabras (techo 29): cuesta leerla. Partirla en dos."
+  else
+    ok "ninguna frase pasa de 29 palabras (la más larga: $larga)"
+  fi
+
   # ── Ninguna petición a otro dominio ─────────────────────────
   #
   # Existe porque `/privacidad` afirma en cuatro lugares «no tenemos analítica»
