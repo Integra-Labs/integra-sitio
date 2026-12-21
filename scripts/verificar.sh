@@ -9,7 +9,12 @@
 set -uo pipefail
 
 BASE="${1:?falta la URL base}"
-PAGINAS=(/ /funciones /para /para/taller-general /para/centro-de-servicio /para/llantera /para/vehiculos-electricos /recursos /recursos/recepcion-sin-reclamos /recursos/cobrar-la-inspeccion /recursos/que-preguntar-antes-de-comprar /recursos/cuadrar-la-caja /plantillas /plantillas/orden-de-trabajo /plantillas/inspeccion-12-puntos /precios /aria /contacto /privacidad /terminos)
+# Las 22 rutas del sitio. /gracias y /plantillas/listas entraron el 2026-12-21:
+# llevaban desde su nacimiento fuera de esta lista, o sea que ninguna puerta
+# determinista las revisó nunca — ni peso, ni <h1>, ni meta description. Lo
+# destapó §8.21 del plan al re-medir el pie, que decía «22 páginas» mientras
+# el candado recorría 20. Si se agrega una página al sitio, va acá también.
+PAGINAS=(/ /funciones /para /para/taller-general /para/centro-de-servicio /para/llantera /para/vehiculos-electricos /recursos /recursos/recepcion-sin-reclamos /recursos/cobrar-la-inspeccion /recursos/que-preguntar-antes-de-comprar /recursos/cuadrar-la-caja /plantillas /plantillas/orden-de-trabajo /plantillas/inspeccion-12-puntos /plantillas/listas /precios /aria /contacto /gracias /privacidad /terminos)
 
 # Presupuesto de peso, en bytes: HTML de la página más todo lo que cuelga de
 # ella y sirve nuestro propio dominio. El techo del plan es 500 KB; el sitio
@@ -41,6 +46,24 @@ for ruta in "${PAGINAS[@]}"; do
   else fallo "${ruta} no tiene archivo propio (${archivo#$raiz/}). Si vive en un index.html de directorio, Vercel le va a dar 404."
   fi
 done
+
+# ── Y al revés: ningún .html del disco queda fuera de PAGINAS ───────────
+#
+# El bucle de arriba pregunta «cada ruta de la lista, ¿tiene archivo?». Nunca
+# preguntaba lo contrario, y por eso `/gracias` y `/plantillas/listas` vivieron
+# desde su nacimiento fuera de toda puerta determinista: el pie del plan decía
+# «22 páginas» mientras el candado recorría 20, y los dos números convivían sin
+# contradecirse porque nadie los comparó. Una página nueva que nadie agregue a
+# la lista es invisible, no rota: ese es el modo de falla caro.
+for archivo in $(cd "$raiz" && find . -name '*.html' -not -path './node_modules/*' | sed 's|^\./||' | sort); do
+  ruta="/${archivo%.html}"
+  [ "$ruta" = "/index" ] && ruta="/"
+  case " ${PAGINAS[*]} " in
+    *" $ruta "*) : ;;
+    *) fallo "${archivo} se sirve y no está en PAGINAS: ninguna comprobación lo toca. Agregarlo a la lista." ;;
+  esac
+done
+ok "las ${#PAGINAS[@]} rutas de la lista cubren todo el .html del disco"
 
 for ruta in "${PAGINAS[@]}"; do
   url="${BASE}${ruta}"
@@ -156,6 +179,39 @@ for ruta in "${PAGINAS[@]}"; do
     fi
   else
     ok "no promete WhatsApp como función"
+  fi
+
+  # ── Ninguna petición a otro dominio ─────────────────────────
+  #
+  # Existe porque `/privacidad` afirma en cuatro lugares «no tenemos analítica»
+  # y «ninguna petición a terceros», y hasta el 2026-12-21 NINGUNA puerta lo
+  # vigilaba: las ocho miden propiedades de la página —peso, títulos, desborde,
+  # accesibilidad— y ninguna si la página le pide un byte a alguien más. Poner
+  # un script de analítica volvía falsa esa página sin que nada fallara.
+  #
+  # Es una promesa cara de sostener y barata de romper: alojar la tipografía en
+  # el propio dominio (§6) fue lo que permitió que `/privacidad` pasara de
+  # explicar que Google recibe la IP a declarar que el navegador no contacta a
+  # nadie. Un solo `<script src>` de un tercero tira eso y obliga a un aviso de
+  # cookies.
+  #
+  # Se mide la PETICIÓN, no la mención: `src`, las hojas y precargas de
+  # `<link>`, `@import` y los `<iframe>` piden bytes. Un `<a href>` a otro sitio
+  # y la URL canónica NO piden nada, y por eso no cuentan — el sitio enlaza
+  # `integranucleo.app` 46 veces y eso es navegación, no una petición.
+  #
+  # Alcance declarado: mira el HTML servido. Un tercero inyectado en tiempo de
+  # ejecución por JavaScript no se ve acá — hoy el sitio no tiene ni un
+  # `<script>`, así que no hay desde dónde inyectarlo.
+  fuentes=$(grep -oE 'src="(https?:)?//[^"]*"' /tmp/pagina.html | wc -l | tr -d ' ')
+  hojas=$(grep -oE '<link[^>]*rel="(stylesheet|preconnect|dns-prefetch|preload)"[^>]*>' /tmp/pagina.html | grep -cE 'href="(https?:)?//' | tr -d ' ')
+  importa=$(grep -oE '@import[^;]*(https?:)?//' /tmp/pagina.html | wc -l | tr -d ' ')
+  marcos=$(grep -o '<iframe' /tmp/pagina.html | wc -l | tr -d ' ')
+  terceros=$((fuentes + hojas + importa + marcos))
+  if [ "$terceros" -gt 0 ]; then
+    fallo "pide $terceros recurso(s) a otro dominio: /privacidad promete «ninguna petición a terceros» y esto la vuelve falsa (src=$fuentes link=$hojas @import=$importa iframe=$marcos)"
+  else
+    ok "no le pide un byte a nadie más"
   fi
 
   # ── Un solo nombre para la capa de IA ──────────────────────
