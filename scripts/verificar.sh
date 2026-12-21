@@ -114,6 +114,50 @@ for ruta in "${PAGINAS[@]}"; do
     ok "sin fechas a mano en las maquetas"
   fi
 
+  # ── Quien promete WhatsApp dice cómo sale el mensaje ────────────────────
+  #
+  # Desde el 2026-12-15 (D-11) el producto no manda nada solo por el número
+  # compartido: hasta que el taller conecta un número propio, el sistema arma
+  # el mensaje y alguien del taller lo manda con un toque desde su WhatsApp.
+  # Medido el 2026-12-20 en producción: los cuatro talleres reales están en
+  # modo a mano; solo los tres internos mandan solos. Y el número propio
+  # depende del App Review de Meta, que no ha pasado.
+  #
+  # El sitio, mientras tanto, prometía «le llega al cliente por WhatsApp» en
+  # siete lugares sin decir quién aprieta enviar. Ninguna de las ocho
+  # comprobaciones lo vio, porque todas miran propiedades de la página —peso,
+  # títulos, estructura— y ninguna si lo que dice sigue siendo cierto. Lo
+  # encontró una auditoría contra el código, dieciocho días después.
+  #
+  # Acá se mide el síntoma: una página que AFIRMA WhatsApp como función del
+  # producto tiene que nombrar la condición que lo vuelve automático. Se
+  # descuentan los usos que no son una promesa —el botón de contacto, los
+  # enlaces `wa.me` y el aviso de enlaces salientes de /privacidad—, porque
+  # ésos no prometen nada.
+  #
+  # Alcance declarado: mide que la página NOMBRE la condición, no que la
+  # explique bien. Una página que diga «número propio» en una nota al pie y
+  # prometa envío solo en el titular pasa igual.
+  #
+  # Los patrones que se descuentan son ASCII a propósito. El primero decía
+  # `Escr[íi]banos`, y en una shell con locale C un corchete no matchea un
+  # carácter multibyte: «í» son dos bytes y la clase compara uno. Daba verde
+  # al escribirlo a mano —la terminal estaba en UTF-8— y rojo dentro del
+  # script, y en CI habría dependido del locale del runner. Se busca la cola
+  # sin tilde.
+  afirma=$(grep -o 'WhatsApp' /tmp/pagina.html | wc -l | tr -d ' ')
+  contacto=$(grep -oE 'Escribir por WhatsApp|banos por WhatsApp|enlace de WhatsApp' /tmp/pagina.html | wc -l | tr -d ' ')
+  promesas=$((afirma - contacto))
+  if [ "$promesas" -gt 0 ]; then
+    if grep -q 'número propio' /tmp/pagina.html; then
+      ok "promete WhatsApp ($promesas) y dice cómo sale"
+    else
+      fallo "promete WhatsApp ($promesas veces) sin decir cómo sale: falta nombrar el «número propio», sin el cual el aviso se manda a mano"
+    fi
+  else
+    ok "no promete WhatsApp como función"
+  fi
+
   # ── Sin restos del generador ────────────────────────────────────────────
   #
   # Existe porque el 2026-09-10 /funciones salió a producción con la
