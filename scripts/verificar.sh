@@ -65,6 +65,25 @@ for archivo in $(cd "$raiz" && find . -name '*.html' -not -path './node_modules/
 done
 ok "las ${#PAGINAS[@]} rutas de la lista cubren todo el .html del disco"
 
+# Ningún `font-size` en rem fuera de la escala tipográfica.
+#
+# Los 77 que había eran CATORCE valores distintos, siete de ellos a 1 px uno del
+# otro y siete usados en UNA sola regla. Esa dispersión es el terreno donde nació
+# cuatro veces en dos días el defecto que vigila `titulos-mismo-tamano.mjs`: una
+# regla con `>` que deja de alcanzar un título en cuanto aparece un contenedor, y
+# un elemento que se queda con el tamaño del navegador. Esa puerta atrapa el
+# síntoma entre hermanos de la misma página; esta impide que la escala se siga
+# ensanchando.
+# Quedan fuera a propósito: los `clamp()` de los titulares (son fluidos, no
+# escalones) y los `pt` de las plantillas imprimibles (unidad de papel, no de
+# pantalla).
+sueltos=$(grep -oE 'font-size: *[0-9.]+rem' "$raiz/styles.css" | sort -u | tr '\n' ' ')
+if [ -n "$sueltos" ]; then
+  fallo "styles.css tiene font-size en rem fuera de la escala: ${sueltos}— usar un token --t-* de :root, o agregar el escalón ahí si de verdad hace falta."
+else
+  ok "los $(grep -c -- '--t-[0-9_]*:' "$raiz/styles.css") escalones de la escala son la única fuente de font-size en rem"
+fi
+
 for ruta in "${PAGINAS[@]}"; do
   url="${BASE}${ruta}"
   echo "── ${ruta}"

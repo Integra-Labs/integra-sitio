@@ -40,13 +40,42 @@
     --sombra:0 1px 2px rgba(16,24,40,.04), 0 4px 12px rgba(16,24,40,.06);
     --sombra-alta:0 2px 4px rgba(16,24,40,.05), 0 12px 28px rgba(16,24,40,.09);
     --paso:clamp(1rem,2.5vw,1.5rem);
+
+    /* LA ESCALA TIPOGRÁFICA.
+       Estos catorce valores son los que YA estaban escritos a mano en el
+       archivo: nombrarlos no mueve un píxel. Se nombran por su tamaño en px y
+       no por su papel porque un papel no tienen: `--t-15` aparecía en 15
+       reglas distintas y `--t-16` en 14, para cosas que no se parecen.
+       Por qué existe: cuatro veces en dos días una regla con `>` dejó de
+       alcanzar un título en cuanto apareció un contenedor, y el síntoma
+       siempre fue un elemento que se quedó con el tamaño del navegador (ver
+       scripts/titulos-mismo-tamano.mjs). Esa puerta atrapa el síntoma; esto
+       reduce el terreno donde nace, porque un `font-size` nuevo fuera de la
+       escala ahora falla la puerta.
+       Y lo que deja listo: **siete de estos escalones están a 1 px uno del
+       otro** (11,12,13,14,15,15.5,16,17,18) y siete se usan en UNA sola regla.
+       Recortar la escala es ahora editar estos valores, no 77 reglas. */
+    --t-11:.6875rem;
+    --t-12:.75rem;
+    --t-13:.8125rem;
+    --t-14:.875rem;
+    --t-15:.9375rem;
+    --t-15_5008:.9688rem;
+    --t-16:1rem;
+    --t-17:1.0625rem;
+    --t-18:1.125rem;
+    --t-19:1.1875rem;
+    --t-20:1.25rem;
+    --t-22:1.375rem;
+    --t-24:1.5rem;
+    --t-32:2rem;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--papel); color:var(--tinta);
     font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-    font-size:1.0625rem; line-height:1.6; -webkit-font-smoothing:antialiased;
+    font-size:var(--t-17); line-height:1.6; -webkit-font-smoothing:antialiased;
   }
   /* Las bandas alternas se salen del contenedor con margen negativo. `clip`
      y no `hidden`: `hidden` en el elemento raíz crea un contenedor de scroll
@@ -58,8 +87,8 @@
 
   header{padding:2rem 0 0}
   .marca{display:flex;align-items:baseline;gap:.5rem;font-weight:700;letter-spacing:-.01em}
-  .marca b{font-size:1.125rem}
-  .marca span{font-size:.8125rem;color:var(--muted);font-weight:500}
+  .marca b{font-size:var(--t-18)}
+  .marca span{font-size:var(--t-13);color:var(--muted);font-weight:500}
 
   main{padding:clamp(3rem,9vw,6rem) 0 0}
   /* Medido el 2026-09-18: nuestro h1 estaba en 64 px y el de Stripe en 48.
@@ -84,14 +113,14 @@
   .btn{
     display:inline-flex;align-items:center;justify-content:center;
     min-height:48px;padding:.75rem 1.35rem;border-radius:8px;
-    font-weight:600;font-size:1rem;text-decoration:none;border:1px solid transparent;
+    font-weight:600;font-size:var(--t-16);text-decoration:none;border:1px solid transparent;
     transition:background-color .15s ease,border-color .15s ease;
   }
   .btn-1{background:var(--acento);color:var(--blanco)}
   .btn-1:hover{background:var(--acento-hover)}
   .btn-2{background:transparent;color:var(--tinta);border-color:var(--tinta)}
   .btn-2:hover{background:var(--blanco)}
-  .nota{font-size:.9375rem;color:var(--muted);margin:0}
+  .nota{font-size:var(--t-15);color:var(--muted);margin:0}
 
   /* ── Los tres tipos de taller, en UN renglón ───────────────────────────────
      `/para` promete «elija el suyo y vea qué cambia» y vivía solo en el menú:
@@ -104,7 +133,7 @@
      La segunda oración no es relleno: es la salida para el taller que no se
      reconoce en ninguna de las tres etiquetas y, sin ella, concluye que el
      producto no es para él. */
-  .tipos{font-size:1rem;line-height:1.7;color:var(--muted);margin:1.25rem 0 0;max-width:54ch}
+  .tipos{font-size:var(--t-16);line-height:1.7;color:var(--muted);margin:1.25rem 0 0;max-width:54ch}
   .tipos a{font-weight:600}
   .tipos span{display:block}
 
@@ -114,7 +143,7 @@
      dice para quién es —«¿prefiere no llenar nada?»— y el enlace es la salida.
      En los cierres de las demás páginas sí va como botón: ahí no hay
      formulario con el que competir. */
-  .atajo{font-size:1rem;color:var(--muted);margin:0 0 2rem}
+  .atajo{font-size:var(--t-16);color:var(--muted);margin:0 0 2rem}
   .atajo a{color:var(--tinta);font-weight:600}
   /* Pegado a un formulario, el atajo se leía como parte de la letra chica de
      privacidad que va justo encima. */
@@ -130,19 +159,19 @@
     grid-template-columns:1fr;border-top:1px solid var(--linea);padding-top:2rem;
   }
   @media(min-width:44rem){.puntos{grid-template-columns:repeat(3,1fr);gap:2.5rem}}
-  .punto h2{font-size:1.0625rem;font-weight:600;margin:0 0 .5rem;letter-spacing:-.01em}
-  .punto p{margin:0;color:var(--muted);font-size:.9688rem}
+  .punto h2{font-size:var(--t-17);font-weight:600;margin:0 0 .5rem;letter-spacing:-.01em}
+  .punto p{margin:0;color:var(--muted);font-size:var(--t-15_5008)}
 
   footer{
     margin-top:clamp(3.5rem,9vw,6rem);border-top:1px solid var(--linea);
-    padding:1.5rem 0 3rem;color:var(--muted);font-size:.9375rem;
+    padding:1.5rem 0 3rem;color:var(--muted);font-size:var(--t-15);
   }
   footer p{margin:0}
 
 /* ── Barra de navegación ───────────────────────────────────────────── */
 .barra{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .marca{display:flex;align-items:baseline;gap:.5rem;font-weight:700;letter-spacing:-.01em;text-decoration:none;color:var(--tinta)}
-.barra nav a{font-weight:600;font-size:.9375rem;text-decoration:none}
+.barra nav a{font-weight:600;font-size:var(--t-15);text-decoration:none}
 .barra nav a:hover{text-decoration:underline}
 
 /* ── Precios ───────────────────────────────────────────────────────── */
@@ -155,13 +184,13 @@
    de plan no gana nada por ser más ancha que su texto. */
 @media(max-width:55.99rem){.plan{max-width:34rem;margin-inline:auto}}
 .plan.destacado{border-color:var(--acento);border-width:2px}
-.plan .etiqueta{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;
+.plan .etiqueta{display:inline-block;font-size:var(--t-12);font-weight:700;letter-spacing:.06em;
   text-transform:uppercase;color:var(--acento);margin:0 0 .5rem}
-.plan h2{font-size:1.25rem;margin:0 0 .25rem;letter-spacing:-.015em}
-.plan .precio{font-size:2rem;font-weight:700;letter-spacing:-.03em;margin:.5rem 0 0;line-height:1.1}
-.plan .unidad{font-size:.9375rem;color:var(--muted);margin:.15rem 0 1rem}
-.plan .encabeza{font-size:.9375rem;color:var(--muted);margin:0 0 .5rem}
-.plan ul{list-style:none;padding:0;margin:0;font-size:1rem}
+.plan h2{font-size:var(--t-20);margin:0 0 .25rem;letter-spacing:-.015em}
+.plan .precio{font-size:var(--t-32);font-weight:700;letter-spacing:-.03em;margin:.5rem 0 0;line-height:1.1}
+.plan .unidad{font-size:var(--t-15);color:var(--muted);margin:.15rem 0 1rem}
+.plan .encabeza{font-size:var(--t-15);color:var(--muted);margin:0 0 .5rem}
+.plan ul{list-style:none;padding:0;margin:0;font-size:var(--t-16)}
 .plan li{padding-left:1.4rem;position:relative;margin-bottom:.45rem;line-height:1.5}
 .plan li::before{content:"";position:absolute;left:.25rem;top:.55rem;width:.4rem;height:.4rem;
   border-radius:50%;background:var(--acento)}
@@ -173,8 +202,8 @@
    /precios no tenía otro h3 con que chocar. La letra chica sigue siendo
    letra chica por su filete, su rejilla de dos columnas y el color apagado
    del cuerpo — no por dos píxeles de título, que es ruido y no jerarquía. */
-.letra-chica h3{font-size:1.125rem;font-weight:600;margin:0 0 .35rem;letter-spacing:-.012em}
-.letra-chica p{margin:0;color:var(--muted);font-size:1rem}
+.letra-chica h3{font-size:var(--t-18);font-weight:600;margin:0 0 .35rem;letter-spacing:-.012em}
+.letra-chica p{margin:0;color:var(--muted);font-size:var(--t-16)}
 
 /* ── Secciones del home ────────────────────────────────────────────────── */
 /* La separación entre secciones ya no la hace una línea: la hacen el aire y el
@@ -199,9 +228,9 @@
 .recorrido{list-style:none;padding:0;margin:0;display:grid;gap:0}
 .paso{display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;padding:1rem 0;border-top:1px solid var(--linea)}
 .paso:first-child{border-top:0}
-.paso .hora{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acento);font-size:.9375rem;padding-top:.15rem}
-.paso h3{font-size:1.125rem;font-weight:600;margin:0 0 .3rem;letter-spacing:-.012em}
-.paso p{margin:0;color:var(--muted);font-size:1rem}
+.paso .hora{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acento);font-size:var(--t-15);padding-top:.15rem}
+.paso h3{font-size:var(--t-18);font-weight:600;margin:0 0 .3rem;letter-spacing:-.012em}
+.paso p{margin:0;color:var(--muted);font-size:var(--t-16)}
 
 /* ── El detalle de cada paso, plegado ──────────────────────────────────────
    Un dueño de taller leyó esta sección y no la entendió. Medido contra los
@@ -220,11 +249,11 @@
 }
 .paso-det summary::-webkit-details-marker{display:none}
 .paso-det summary h3{margin:0}
-.paso-det summary span{color:var(--muted);font-size:1rem;flex:1 1 20ch}
+.paso-det summary span{color:var(--muted);font-size:var(--t-16);flex:1 1 20ch}
 .paso-det summary::after{content:"+";color:var(--acento);font-weight:700;flex:none;align-self:center}
 .paso-det[open] summary::after{content:"−"}
 .paso-det summary:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:4px}
-.paso-det > p{margin:.5rem 0 .2rem;color:var(--muted);font-size:1rem;max-width:58ch}
+.paso-det > p{margin:.5rem 0 .2rem;color:var(--muted);font-size:var(--t-16);max-width:58ch}
 
 /* Rejilla de tres */
 .tres{display:grid;gap:1.25rem;grid-template-columns:1fr}
@@ -233,27 +262,27 @@
   background:var(--blanco); border:1px solid var(--linea); border-radius:12px;
   padding:1.5rem 1.4rem; box-shadow:var(--sombra);
 }
-.tres h3{font-size:1.125rem;font-weight:600;margin:0 0 .45rem;letter-spacing:-.012em}
-.tres p{margin:0;color:var(--muted);font-size:1rem}
+.tres h3{font-size:var(--t-18);font-weight:600;margin:0 0 .45rem;letter-spacing:-.012em}
+.tres p{margin:0;color:var(--muted);font-size:var(--t-16)}
 
 /* Resumen de precios */
 .precio-mini{display:grid;gap:1rem;grid-template-columns:1fr;margin-bottom:1.5rem}
 @media(min-width:44rem){.precio-mini{grid-template-columns:repeat(2,1fr);max-width:40rem;margin-inline:auto}}
 .precio-mini div{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:1.15rem 1.25rem;box-shadow:var(--sombra);text-align:center}
-.precio-mini strong{display:block;font-size:.9375rem;font-weight:600}
-.precio-mini b{display:block;font-size:1.5rem;letter-spacing:-.02em;margin:.2rem 0 .1rem}
-.precio-mini span{font-size:.8125rem;color:var(--muted)}
+.precio-mini strong{display:block;font-size:var(--t-15);font-weight:600}
+.precio-mini b{display:block;font-size:var(--t-24);letter-spacing:-.02em;margin:.2rem 0 .1rem}
+.precio-mini span{font-size:var(--t-13);color:var(--muted)}
 
 /* FAQ — <details> nativo, sin JavaScript */
 .faq details{border-top:1px solid var(--linea)}
 .faq details:last-of-type{border-bottom:1px solid var(--linea)}
-.faq summary{cursor:pointer;padding:.9rem 0;font-weight:600;font-size:1rem;list-style:none;
+.faq summary{cursor:pointer;padding:.9rem 0;font-weight:600;font-size:var(--t-16);list-style:none;
   display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--acento);font-weight:700;flex:none}
 .faq details[open] summary::after{content:"−"}
 .faq summary:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
-.faq details p{margin:0 0 1rem;color:var(--muted);font-size:1rem;max-width:56ch}
+.faq details p{margin:0 0 1rem;color:var(--muted);font-size:var(--t-16);max-width:56ch}
 
 /* Cierre */
 .cierre{margin-top:clamp(3.5rem,9vw,6rem);padding:clamp(2rem,5vw,3rem);border-radius:14px;
@@ -276,7 +305,7 @@
      El contenedor se queda donde está y son los hijos los que se acotan. */
   max-width:44rem;
 }
-.texto h2{font-size:1.1875rem;font-weight:600;letter-spacing:-.015em;margin:2.25rem 0 .6rem}
+.texto h2{font-size:var(--t-19);font-weight:600;letter-spacing:-.015em;margin:2.25rem 0 .6rem}
 .texto p{margin:0 0 1rem;max-width:52ch}
 .texto ul{margin:0 0 1rem;padding-left:1.15rem;max-width:52ch}
 .texto li{margin-bottom:.55rem;line-height:1.6}
@@ -285,10 +314,10 @@
 /* ── Formulario ────────────────────────────────────────────────────────── */
 .form{max-width:34rem;margin-top:2rem}
 .campo{margin-bottom:1.15rem}
-.campo label{display:block;font-weight:600;font-size:.9375rem;margin-bottom:.35rem}
-.campo .ayuda{font-weight:400;color:var(--muted);font-size:.875rem}
+.campo label{display:block;font-weight:600;font-size:var(--t-15);margin-bottom:.35rem}
+.campo .ayuda{font-weight:400;color:var(--muted);font-size:var(--t-14)}
 .campo input,.campo textarea{
-  width:100%;font:inherit;font-size:1rem;color:var(--tinta);background:var(--blanco);
+  width:100%;font:inherit;font-size:var(--t-16);color:var(--tinta);background:var(--blanco);
   border:1px solid #C9C4BC;border-radius:8px;padding:.7rem .8rem;min-height:48px;
 }
 .campo textarea{min-height:7rem;resize:vertical}
@@ -325,7 +354,7 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
    sea con el aspecto de una advertencia legal. Es el argumento comercial
    sobre el que descansa toda la estrategia de precio —se cobra por taller y
    no por persona—, así que se lee como afirmación, no como letra chica. */
-.reaseguro{margin:0;font-size:1rem;color:var(--muted)}
+.reaseguro{margin:0;font-size:var(--t-16);color:var(--muted)}
 .reaseguro strong{color:var(--tinta);font-weight:600}
 /* ── Lo propio y lo común, en las páginas de tipo de taller ────────────────
    Medido: el 30 % del texto de /para/taller-general, /para/centro-de-servicio
@@ -335,7 +364,7 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
    /para promete «elija el suyo y vea qué cambia». Separarlos no borra nada:
    deja de afirmar una diferencia que el producto no tiene. */
 .rotulo-lista{
-  font-size:.8125rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  font-size:var(--t-13); font-weight:700; letter-spacing:.06em; text-transform:uppercase;
   color:var(--muted); margin:1.1rem 0 .4rem;
 }
 .rotulo-lista:first-of-type{margin-top:.6rem}
@@ -401,7 +430,7 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
     border-top:1px solid var(--linea);
     box-shadow:0 -2px 12px rgba(16,24,40,.06);
   }
-  .cta-fijo .precio-desde{font-size:.875rem;color:var(--muted);margin:0;min-width:0}
+  .cta-fijo .precio-desde{font-size:var(--t-14);color:var(--muted);margin:0;min-width:0}
   .cta-fijo .precio-desde b{color:var(--tinta);font-weight:600}
   .cta-fijo .btn{padding:.6rem 1.1rem;min-height:44px;white-space:nowrap;flex:none}
   body:has(.cta-fijo) footer{padding-bottom:7rem}
@@ -522,7 +551,7 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
   border:1px solid var(--linea); border-radius:12px; background:var(--blanco);
   box-shadow:var(--sombra-alta);
 }
-.captura figcaption{margin-top:.7rem;font-size:.9375rem;color:var(--muted);max-width:62ch}
+.captura figcaption{margin-top:.7rem;font-size:var(--t-15);color:var(--muted);max-width:62ch}
 
 /* La figura dentro del recorrido usa la misma columna que los pasos, sin la
    hora: es la ilustración del paso anterior, no un paso más. */
@@ -551,14 +580,14 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
 .males li{display:grid;grid-template-columns:1fr;gap:.15rem;padding:.9rem 0;border-bottom:1px solid var(--linea)}
 @media(min-width:44rem){.males li{grid-template-columns:14rem 1fr;gap:1.5rem;align-items:baseline}}
 .males b{font-weight:600;letter-spacing:-.01em}
-.males span{color:var(--muted);font-size:1rem}
+.males span{color:var(--muted);font-size:var(--t-16)}
 .remate{font-size:clamp(1.125rem,2.4vw,1.375rem);line-height:1.4;letter-spacing:-.015em;
   margin:0;max-width:34ch;font-weight:600}
 
 /* Antetítulo del hero: carga la categoría —«gestión de taller con IA»— para
    que el titular no tenga que gastarse en decir qué es esto. */
 .antetitulo{
-  font-size:.875rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+  font-size:var(--t-14); font-weight:600; letter-spacing:.04em; text-transform:uppercase;
   color:var(--acento); margin:0 0 1rem;
 }
 
@@ -587,14 +616,14 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
      deja de contar para el desbordamiento de la página. */
   contain:paint;
 }
-.comparativa table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9375rem}
+.comparativa table{border-collapse:collapse;width:100%;min-width:34rem;font-size:var(--t-15)}
 /* /precios era la única página con el titular de sección a la izquierda
    mientras las otras siete lo centran. El estilo estaba además en un atributo
    `style` dentro del HTML, o sea fuera del sistema. */
-.comparativa > h2{font-size:1.375rem;margin:0 auto .5rem;text-align:center;max-width:24ch}
-.comparativa caption{text-align:center;color:var(--muted);font-size:.9375rem;margin-bottom:.75rem}
+.comparativa > h2{font-size:var(--t-22);margin:0 auto .5rem;text-align:center;max-width:24ch}
+.comparativa caption{text-align:center;color:var(--muted);font-size:var(--t-15);margin-bottom:.75rem}
 .comparativa th,.comparativa td{padding:.6rem .75rem;border-bottom:1px solid var(--linea);text-align:left}
-.comparativa thead th{font-size:.875rem;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.comparativa thead th{font-size:var(--t-14);letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
 .comparativa tbody th{font-weight:400}
 .comparativa td{text-align:center;width:7rem}
 .comparativa .si{color:var(--acento);font-weight:700}
@@ -611,9 +640,9 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
    lo que mide un ✓. El envoltorio con overflow queda de red por si el texto
    de alguna fila crece. */
 @media(max-width:34rem){
-  .comparativa table{min-width:0;font-size:.8125rem;table-layout:fixed}
+  .comparativa table{min-width:0;font-size:var(--t-13);table-layout:fixed}
   .comparativa th,.comparativa td{padding:.55rem .25rem}
-  .comparativa thead th{font-size:.6875rem;letter-spacing:0}
+  .comparativa thead th{font-size:var(--t-11);letter-spacing:0}
   /* Con `table-layout:fixed` los anchos salen de la PRIMERA fila, que es el
      <thead>. Ponerlos en los <td> no hacía nada: las cuatro columnas quedaban
      iguales a 90 px y «TALLER PRO» se partía. Van en el encabezado. */
@@ -622,7 +651,7 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
   /* Sin `hyphens`: partía «interac-ciones» y «his-tórico», que en una tabla
      de precios se lee peor que una línea más. */
   .comparativa tbody th{padding-left:0}
-  .comparativa caption{font-size:.875rem}
+  .comparativa caption{font-size:var(--t-14)}
 }
 
 /* El remate necesita aire cuando cierra una rejilla; sin esto se pega a la
@@ -635,19 +664,19 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
    lo que no es la hoja desaparece al imprimir. */
 .hoja{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;
   padding:clamp(1.25rem,4vw,2.25rem);margin-top:1.5rem}
-.hoja h2{font-size:1.0625rem;letter-spacing:.04em;text-transform:uppercase;
+.hoja h2{font-size:var(--t-17);letter-spacing:.04em;text-transform:uppercase;
   color:var(--muted);margin:1.75rem 0 .6rem}
 .hoja > h2:first-child{margin-top:0}
-.hoja table{border-collapse:collapse;width:100%;font-size:.9375rem}
+.hoja table{border-collapse:collapse;width:100%;font-size:var(--t-15)}
 .hoja th,.hoja td{border:1px solid var(--linea);padding:.45rem .55rem;text-align:left;vertical-align:top}
-.hoja thead th{font-size:.8125rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.hoja thead th{font-size:var(--t-13);text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
 .hoja .marca-col{width:3.2rem;text-align:center}
 .hoja .linea-larga{height:2.1rem}
 .hoja .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.4rem .9rem;margin-bottom:.5rem}
-.hoja .dato{border-bottom:1px solid var(--linea);padding:.9rem 0 .3rem;font-size:.8125rem;color:var(--muted)}
-.hoja .pie-legal{font-size:.8125rem;color:var(--muted);margin-top:1rem}
+.hoja .dato{border-bottom:1px solid var(--linea);padding:.9rem 0 .3rem;font-size:var(--t-13);color:var(--muted)}
+.hoja .pie-legal{font-size:var(--t-13);color:var(--muted);margin-top:1rem}
 .hoja .firma{margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-.hoja .firma div{border-top:1px solid var(--tinta);padding-top:.4rem;font-size:.8125rem;color:var(--muted)}
+.hoja .firma div{border-top:1px solid var(--tinta);padding-top:.4rem;font-size:var(--t-13);color:var(--muted)}
 .imprimir{margin-top:1.5rem}
 
 @media print{
@@ -684,7 +713,7 @@ footer p{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem}
    escrito: las alertas son reglas deterministas y «presentar reglas como IA
    sería deshonesto». Acá se nombra cada cosa por lo que es. */
 .puente{
-  margin:0 0 1.75rem; max-width:52ch; font-size:.9375rem; line-height:1.6;
+  margin:0 0 1.75rem; max-width:52ch; font-size:var(--t-15); line-height:1.6;
   color:var(--muted); border-left:2px solid var(--linea); padding-left:1rem;
 }
 .puente strong{color:var(--tinta);font-weight:600}
@@ -798,7 +827,7 @@ main > .env:not(.texto) > .acciones{justify-content:center}
    real de accesibilidad. */
 @media(max-width:40rem){
   .barra{gap:.5rem}
-  .barra nav{gap:.35rem .85rem;font-size:.9375rem}
+  .barra nav{gap:.35rem .85rem;font-size:var(--t-15)}
   .entrar{padding:.3rem .7rem;margin-left:0}
   header{padding:1.25rem 0 0}
 }
@@ -811,7 +840,7 @@ main > .env:not(.texto) > .acciones{justify-content:center}
 @media(min-width:44rem){.dos-listas{grid-template-columns:1fr 1fr;gap:1.5rem}}
 .dos-listas > div{background:var(--blanco);border:1px solid var(--linea);
   border-radius:12px;padding:1.5rem 1.4rem;box-shadow:var(--sombra)}
-.dos-listas h3{font-size:1.125rem;font-weight:700;margin:0 0 .85rem;letter-spacing:-.012em}
+.dos-listas h3{font-size:var(--t-18);font-weight:700;margin:0 0 .85rem;letter-spacing:-.012em}
 .dos-listas ul{list-style:none;margin:0;padding:0}
 .dos-listas li{position:relative;padding-left:1.15rem;margin-bottom:.55rem;color:var(--muted)}
 .dos-listas li::before{content:"";position:absolute;left:0;top:.6em;width:.4rem;height:.4rem;
@@ -877,19 +906,19 @@ main > .env:not(.texto) > .nota,
    Los botones son <span>, no <button>: esto ilustra, no funciona. Un control
    real acá sería enfocable y prometería una acción que no existe. */
 .maqueta{
-  max-width:20rem; margin-inline:auto; font-size:.8125rem; line-height:1.45;
+  max-width:20rem; margin-inline:auto; font-size:var(--t-13); line-height:1.45;
   border:1px solid var(--linea); border-radius:16px; overflow:hidden;
   background:var(--blanco); box-shadow:var(--sombra-alta);
 }
 .maqueta-tope{background:var(--acento);color:var(--blanco);padding:.9rem 1rem}
-.maqueta-tope b{display:block;font-size:.875rem}
-.maqueta-tope span{display:block;opacity:.85;font-size:.75rem}
-.maqueta-tope p{margin:.7rem 0 0;font-size:1.0625rem;font-weight:700}
-.maqueta-tope .vence{margin:.35rem 0 0;font-size:.75rem;font-weight:400;opacity:.9}
+.maqueta-tope b{display:block;font-size:var(--t-14)}
+.maqueta-tope span{display:block;opacity:.85;font-size:var(--t-12)}
+.maqueta-tope p{margin:.7rem 0 0;font-size:var(--t-17);font-weight:700}
+.maqueta-tope .vence{margin:.35rem 0 0;font-size:var(--t-12);font-weight:400;opacity:.9}
 .maqueta-cuerpo{padding:.85rem;display:grid;gap:.7rem;background:var(--fondo-alt)}
 .maqueta-caja{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:.75rem}
-.maqueta-caja h4{margin:0;font-size:.8125rem}
-.maqueta-caja h4 + p{margin:.2rem 0 0;color:var(--muted);font-size:.75rem}
+.maqueta-caja h4{margin:0;font-size:var(--t-13)}
+.maqueta-caja h4 + p{margin:.2rem 0 0;color:var(--muted);font-size:var(--t-12)}
 .maqueta-linea{border-top:1px solid var(--linea);padding-top:.6rem;margin-top:.6rem}
 .maqueta-linea:first-of-type{border-top:0;padding-top:0;margin-top:0}
 .maqueta-linea > div{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
@@ -897,15 +926,15 @@ main > .env:not(.texto) > .nota,
 .maqueta-ops{display:flex;gap:.4rem;margin-top:.45rem}
 .maqueta-ops span{
   flex:1;text-align:center;border:1px solid var(--linea);border-radius:8px;
-  padding:.4rem;font-weight:600;font-size:.75rem;color:var(--muted);
+  padding:.4rem;font-weight:600;font-size:var(--t-12);color:var(--muted);
 }
 .maqueta-pie{background:var(--blanco);border-top:1px solid var(--linea);padding:.8rem;text-align:center}
-.maqueta-pie .cuenta{margin:0 0 .5rem;font-size:.75rem;color:var(--muted)}
+.maqueta-pie .cuenta{margin:0 0 .5rem;font-size:var(--t-12);color:var(--muted)}
 .maqueta-pie .par{display:flex;gap:.5rem}
-.maqueta-pie .par span{flex:1;border-radius:8px;padding:.5rem;font-weight:700;font-size:.8125rem}
+.maqueta-pie .par span{flex:1;border-radius:8px;padding:.5rem;font-weight:700;font-size:var(--t-13)}
 .maqueta-pie .no{border:1px solid #FCA5A5;color:#B91C1C}
 .maqueta-pie .si{background:var(--acento);color:var(--blanco)}
-.maqueta-pie .aclara{margin:.6rem 0 0;font-size:.75rem;color:var(--muted);line-height:1.4}
+.maqueta-pie .aclara{margin:.6rem 0 0;font-size:var(--t-12);color:var(--muted);line-height:1.4}
 
 /* Variante ancha: una lista del taller, no una pantalla de teléfono. Reusa
    `.maqueta-tope` y `.maqueta-caja`; lo propio es la fila y el chip de estado.
@@ -917,13 +946,13 @@ main > .env:not(.texto) > .nota,
   padding:.7rem .25rem;border-top:1px solid var(--linea)}
 .maqueta-fila:first-child{border-top:0}
 .maqueta-fila > div:first-child{min-width:0}
-.maqueta-fila b{font-size:.875rem}
-.maqueta-fila b span{font-weight:400;color:var(--muted);font-size:.8125rem}
-.maqueta-fila p{margin:.15rem 0 0;color:var(--muted);font-size:.8125rem}
+.maqueta-fila b{font-size:var(--t-14)}
+.maqueta-fila b span{font-weight:400;color:var(--muted);font-size:var(--t-13)}
+.maqueta-fila p{margin:.15rem 0 0;color:var(--muted);font-size:var(--t-13)}
 .maqueta-fila > div:last-child{text-align:right;flex:none}
 .chip-estado{display:inline-block;padding:.2rem .55rem;border-radius:999px;
-  font-size:.75rem;font-weight:700;background:#EEF2FF;color:#3730A3}
-.maqueta-fila em{display:block;font-style:normal;font-size:.75rem;color:var(--muted);margin-top:.2rem}
+  font-size:var(--t-12);font-weight:700;background:#EEF2FF;color:#3730A3}
+.maqueta-fila em{display:block;font-style:normal;font-size:var(--t-12);color:var(--muted);margin-top:.2rem}
 @media(max-width:34rem){
   .maqueta-fila{flex-direction:column;align-items:flex-start;gap:.35rem}
   .maqueta-fila > div:last-child{text-align:left}
@@ -935,8 +964,8 @@ main > .env:not(.texto) > .nota,
 .maqueta--claro .maqueta-tope{background:var(--blanco);color:var(--tinta);border-bottom:1px solid var(--linea)}
 .maqueta--claro .maqueta-tope span{opacity:1;color:var(--muted)}
 .maqueta-sev{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.maqueta-sev b{display:flex;align-items:center;gap:.4rem;font-size:.8125rem}
-.maqueta-sev em{font-style:normal;font-size:.75rem;color:var(--muted);white-space:nowrap}
+.maqueta-sev b{display:flex;align-items:center;gap:.4rem;font-size:var(--t-13)}
+.maqueta-sev em{font-style:normal;font-size:var(--t-12);color:var(--muted);white-space:nowrap}
 .punto{width:.5rem;height:.5rem;border-radius:50%;flex:none}
 .punto--rojo{background:#DC2626}
 .punto--ambar{background:#D97706}
@@ -945,7 +974,7 @@ main > .env:not(.texto) > .nota,
    lo que eligió. Las etiquetas salen de `app/inspeccion/[token]`, no de mi
    cabeza: «Se cotizará» y «Para después». */
 .maqueta-elegido{display:inline-flex;align-items:center;gap:.35rem;margin:.45rem 0 0;
-  padding:.3rem .6rem;border-radius:999px;font-weight:700;font-size:.75rem}
+  padding:.3rem .6rem;border-radius:999px;font-weight:700;font-size:var(--t-12)}
 .maqueta-elegido--si{background:#ECFDF5;color:#047857}
 .maqueta-elegido--luego{background:#FFFBEB;color:#B45309}
 
@@ -963,7 +992,7 @@ main > .env:not(.texto) > .nota,
    menú desaparece: el nav queda EXACTAMENTE como estaba, sin una regla nueva
    que mantener para el escritorio. */
 .menu > summary{
-  list-style:none; cursor:pointer; font-weight:600; font-size:.9375rem;
+  list-style:none; cursor:pointer; font-weight:600; font-size:var(--t-15);
   padding:.4rem .9rem; border:1px solid var(--linea); border-radius:999px;
   display:inline-flex; align-items:center; gap:.4rem;
   /* 44px es el mínimo táctil; con el padding solo daba 39 (medido). */
