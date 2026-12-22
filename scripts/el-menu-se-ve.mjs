@@ -22,7 +22,13 @@ import { chromium } from 'playwright'
 const BASE = process.argv[2] || 'http://localhost:4173'
 const RUTAS = ['/', '/funciones', '/para', '/para/taller-general', '/para/centro-de-servicio',
   '/para/llantera', '/para/vehiculos-electricos', '/recursos', '/plantillas', '/precios',
-  '/aria', '/contacto', '/privacidad', '/terminos', '/plantillas/listas', '/gracias'
+  '/aria', '/contacto', '/privacidad', '/terminos', '/plantillas/listas', '/gracias',
+  // Las seis de abajo tienen <nav> con 4 o 5 enlaces y vivieron fuera de esta
+  // puerta desde que nació: justo el bug que la hizo nacer —el menú invisible
+  // siete días— podía repetirse acá sin que un solo rojo lo dijera.
+  '/recursos/recepcion-sin-reclamos', '/recursos/cobrar-la-inspeccion',
+  '/recursos/que-preguntar-antes-de-comprar', '/recursos/cuadrar-la-caja',
+  '/plantillas/orden-de-trabajo', '/plantillas/inspeccion-12-puntos'
 ]
 // 1280 es el escritorio donde se rompió; 390 el teléfono; 900 el primer ancho
 // por encima del corte de 56rem, que es donde cambia el modo.

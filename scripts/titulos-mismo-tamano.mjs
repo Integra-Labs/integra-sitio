@@ -27,7 +27,8 @@ const RUTAS = ['/', '/funciones', '/para', '/para/taller-general', '/para/centro
   '/para/vehiculos-electricos', '/recursos', '/recursos/recepcion-sin-reclamos',
   '/recursos/cobrar-la-inspeccion', '/recursos/que-preguntar-antes-de-comprar',
   '/recursos/cuadrar-la-caja', '/plantillas', '/plantillas/orden-de-trabajo',
-  '/plantillas/inspeccion-12-puntos', '/precios', '/aria', '/contacto', '/privacidad', '/terminos', '/gracias'
+  '/plantillas/inspeccion-12-puntos', '/precios', '/aria', '/contacto', '/privacidad', '/terminos', '/gracias',
+  '/plantillas/listas'
 ]
 
 const nav = await chromium.launch()
