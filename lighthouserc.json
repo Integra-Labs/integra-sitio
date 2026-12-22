@@ -7,6 +7,7 @@
         "http://localhost:4173/para",
         "http://localhost:4173/para/taller-general",
         "http://localhost:4173/para/centro-de-servicio",
+        "http://localhost:4173/para/llantera",
         "http://localhost:4173/para/vehiculos-electricos",
         "http://localhost:4173/recursos",
         "http://localhost:4173/recursos/recepcion-sin-reclamos",

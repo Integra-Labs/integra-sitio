@@ -312,6 +312,23 @@ for ruta in "${PAGINAS[@]}"; do
     fallo "etiquetas sin cerrar —$desbalance (abre/cierra)"
   else
     ok "etiquetas de bloque balanceadas"
+
+  # Lighthouse lleva su PROPIA lista de rutas en lighthouserc.json: la sexta copia
+  # de la misma lista en este repo. `/para/llantera` se quedó fuera de ella sin
+  # que nada lo notara, porque el candado de deriva de arriba compara el disco
+  # contra PAGINAS y nunca miró ese archivo. Una página indexable que Lighthouse
+  # no mide no tiene quien le vigile el rendimiento ni la accesibilidad, y el
+  # verde de la puerta dice «pasó» sobre una lista incompleta.
+  # Las `noindex` quedan fuera a propósito: /gracias y /plantillas/listas no se
+  # indexan, así que tampoco se miden.
+  if ! grep -q '<meta name="robots"[^>]*noindex' /tmp/pagina.html; then
+    if [ "$ruta" = "/" ]; then buscar='localhost:4173/"'; else buscar="localhost:4173${ruta}\""; fi
+    if grep -qF "$buscar" "$raiz/lighthouserc.json"; then
+      ok "Lighthouse la mide"
+    else
+      fallo "es indexable y no está en lighthouserc.json: nadie mide su rendimiento ni su accesibilidad. Agregarla a la lista de urls."
+    fi
+  fi
   fi
   fi
 done
