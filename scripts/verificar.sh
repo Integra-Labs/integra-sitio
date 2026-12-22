@@ -84,6 +84,57 @@ else
   ok "los $(grep -c -- '--t-[0-9_]*:' "$raiz/styles.css") escalones de la escala son la única fuente de font-size en rem"
 fi
 
+# El vocabulario del espaciado está congelado: no entran valores nuevos.
+#
+# `styles.css` usa 38 valores distintos de rem en padding, margin y gap, en 218
+# lugares, y la distribución es PLANA: los siete más usados cubren el 47 %, no el
+# 91 % que cubrían los siete tamaños de letra. Por eso acá no se declara una
+# escala de seis pasos: colapsar 38 valores a seis mueve píxeles en las 22
+# páginas y eso se decide mirando, no leyendo un número.
+#
+# Lo que sí se puede hacer sin mover nada es esto: fijar el vocabulario que HAY,
+# para que no crezca. El valor del candado de la escala tipográfica nunca estuvo
+# en declarar los catorce tamaños: estuvo en que no haya un decimoquinto.
+#
+# Los dos bloques `@media print` quedan FUERA a propósito, y no por descuido.
+# Sus valores (.26rem, .14rem, .38rem) son los números más deliberados del
+# archivo: están ajustados para que la orden de trabajo y la inspección de 12
+# puntos quepan cada una en UNA hoja A4 —su propio comentario lo explica, y a la
+# orden le sobraban 383 px—. Para algo que un taller imprime por pilas, la
+# segunda página es media resma tirada, y peor, la firma podía caer sola en ella.
+# Eso ya lo vigila `hojas-en-una-pagina.mjs`; redondearlos por prolijidad
+# arriesgaría el papel a cambio de nada en pantalla.
+nuevos=$(awk '
+  /@media[ \t]+print/ { ep=1; d=0; visto=0 }
+  ep {
+    n=gsub(/\{/,"{"); d+=n; if(n) visto=1
+    d-=gsub(/\}/,"}")
+    if (visto && d<=0) ep=0
+    next
+  }
+  BEGIN {
+    split("-1px -7rem .15rem .1rem .25rem .2rem .35rem .3rem .45rem .4rem .55rem .5rem .6rem .75rem .7rem .85rem .8rem .9rem 1.15rem 1.1rem 1.25rem 1.35rem 1.4rem 1.5rem 1.75rem 1rem 2.25rem 2.5rem 2rem 3.5rem 3rem 4.5rem 44rem 4rem 5rem 60rem 6rem 7rem", v, " ")
+    for (i in v) if (v[i] != "") ok[v[i]]=1
+  }
+  {
+    l=$0
+    while (match(l, /(padding|margin|gap|row-gap|column-gap)(-(top|right|bottom|left|inline|block))?[ \t]*:[ \t]*[^;}]+/)) {
+      dcl=substr(l, RSTART, RLENGTH)
+      sub(/^[a-z-]+[ \t]*:[ \t]*/, "", dcl)
+      k=split(dcl, partes, /[ \t]+/)
+      for (i=1;i<=k;i++)
+        if (partes[i] ~ /^-?[0-9]*\.?[0-9]+(rem|em|px)$/ && !(partes[i] in ok)) malos[partes[i]]=1
+      l=substr(l, RSTART+RLENGTH)
+    }
+  }
+  END { for (m in malos) printf "%s ", m }
+' "$raiz/styles.css")
+if [ -n "$nuevos" ]; then
+  fallo "styles.css usa valores de espaciado que no están en el vocabulario: ${nuevos}— reusar uno de los que ya hay, o agregarlo acá a propósito y decir por qué."
+else
+  ok "el espaciado no estrenó valores: los 38 del vocabulario siguen siendo todos"
+fi
+
 for ruta in "${PAGINAS[@]}"; do
   url="${BASE}${ruta}"
   echo "── ${ruta}"
