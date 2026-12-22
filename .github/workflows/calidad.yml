@@ -25,6 +25,11 @@ jobs:
       # Va antes de levantar nada: es una prueba pura y vale medio segundo. El
       # filtro decide si un lead DESPIERTA a alguien, y un error acá se cobra
       # en clientes que nadie contestó — conviene que falle antes que nada más.
+      # Primero, y sin servidor: si una lista tiene un hueco, las puertas de
+      # abajo dan verde sobre una lista incompleta y el verde no significa nada.
+      - name: Las seis listas cubren el sitio
+        run: bash scripts/las-seis-listas.sh
+
       - name: El filtro de spam no se calla un lead
         run: node scripts/el-filtro-de-spam.mjs
 
@@ -90,7 +95,8 @@ jobs:
             http://localhost:4173/recursos/que-preguntar-antes-de-comprar http://localhost:4173/recursos/cuadrar-la-caja http://localhost:4173/plantillas \
             http://localhost:4173/plantillas/orden-de-trabajo http://localhost:4173/plantillas/inspeccion-12-puntos http://localhost:4173/precios \
             http://localhost:4173/aria http://localhost:4173/contacto http://localhost:4173/privacidad \
-            http://localhost:4173/terminos
+            http://localhost:4173/terminos \
+            http://localhost:4173/gracias http://localhost:4173/plantillas/listas
 
       - name: Lighthouse
         run: npx --yes @lhci/cli@0.14 autorun
